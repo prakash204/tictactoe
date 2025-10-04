@@ -1,0 +1,55 @@
+Here’s a step-by-step plan to achieve your requirements for a scalable, server-authoritative Tic-Tac-Toe game using Nakama, PostgreSQL, custom Go plugins, JWT authentication, WebSocket communication, matchmaking, leaderboards, and Google Cloud deployment.
+
+---
+
+## 1. Install Nakama with PostgreSQL
+
+- Download Nakama from [Heroic Labs](https://heroiclabs.com/docs/install-nakama/).
+- Install PostgreSQL and create a database for Nakama.
+- Configure Nakama to use PostgreSQL in the `local.yml` or environment variables.
+
+## 2. Create Custom Go Plugins for Nakama
+
+- Create a Go module for your plugins (e.g., `tictactoe_plugin.go`).
+- Implement server logic: device authentication, JWT generation, game state management, matchmaking, and leaderboards.
+- Build the plugin and place the binary in Nakama’s modules directory.
+
+## 3. Implement Device-Based Authentication & JWT
+
+- In your Go plugin, create an RPC function for device authentication.
+- Use Go’s JWT libraries (e.g., `github.com/golang-jwt/jwt/v4`) to generate tokens.
+- Register the RPC in Nakama’s main function.
+
+## 4. WebSocket Connection for Real-Time Communication
+
+- Nakama natively supports WebSocket connections for clients.
+- Use Nakama’s client SDK (Unity, JS, etc.) to connect via WebSocket and send/receive messages.
+
+## 5. Server-Authoritative Multiplayer Mode
+
+- Implement match handlers in your Go plugin.
+- The server should validate moves, update game state, and broadcast updates to clients.
+
+## 6. Matchmaking Mechanism
+
+- Use Nakama’s built-in matchmaking API.
+- In your plugin, create two queues for different game modes.
+- Issue matchmaking tokens to players and manage match creation.
+
+## 7. Leaderboard System
+
+- Use Nakama’s leaderboard API.
+- Update player scores and rankings from your Go plugin after each game.
+
+## 8. Deploy to Google Cloud
+
+- Containerize Nakama and your plugin using Docker.
+- Use Google Cloud Run, GKE, or Compute Engine for deployment.
+- Set up PostgreSQL on Google Cloud SQL.
+- Configure autoscaling and networking for scalability.
+
+---
+
+### Next Steps
+
+Would you like to start with the Nakama installation and Go plugin scaffolding, or do you want deployment instructions first? I can generate the initial Go plugin code and Nakama configuration for you. Let me know your preferred starting point!

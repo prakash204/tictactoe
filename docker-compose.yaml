@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: nakama
+      POSTGRES_PASSWORD: nakama
+      POSTGRES_DB: nakama
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nakama"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  nakama:
+    build: .   # <--- build custom image from Dockerfile
+    entrypoint:
+      - "/bin/sh"
+      - "-ecx"
+      - >
+        /nakama/nakama migrate up --database.address nakama:nakama@postgres:5432/nakama &&
+        /nakama/nakama --runtime.path /nakama/data/modules --name nakama1 --database.address nakama:nakama@postgres:5432/nakama --logger.level DEBUG
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "7350:7350"   # gRPC
+      - "7351:7351"   # HTTP
+    volumes:
+      - ./data:/nakama/data
+      # ./modules is no longer mounted, plugin comes from Dockerfile
+
+volumes:
+  postgres_data:
